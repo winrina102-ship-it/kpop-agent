@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "id": "44a9425d-a9b0-48ad-a52a-4f03f7aff245",
+  "artifactType": "concert-facts",
+  "producer": "information-acquisition-agent",
+  "runId": "66520a22-31da-40b5-99e0-b81494fc91b6",
+  "createdAt": "2026-08-06T10:15:30Z",
+  "language": "en",
+  "evidence": [
+    {
+      "sourceId": "dd45af8b-8230-40e4-a2ef-d0436d32c4cb",
+      "sourceUri": "https://example.com/concert",
+      "title": "Official concert notice",
+      "observedAt": "2026-08-06T10:00:00Z",
+      "claim": "Concert schedule and venue"
+    }
+  ],
+  "payload": {
+    "concertId": "8d75b310-8f55-4917-b26a-59b046237494",
+    "artistName": "Example Group",
+    "venue": "KSPO Dome",
+    "city": "Seoul",
+    "startsAt": "2026-10-10T10:00:00Z",
+    "timezone": "Asia/Seoul",
+    "verificationStatus": "verified"
+  }
+}
