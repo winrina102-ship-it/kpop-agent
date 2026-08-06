@@ -1,0 +1,17 @@
+{
+  "name": "@kpop-workspace/information-acquisition",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --config vitest.config.ts",
+    "test:coverage": "vitest run --coverage --config vitest.config.ts",
+    "check:types": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@kpop-workspace/domain-contracts": "workspace:*"
+  }
+}

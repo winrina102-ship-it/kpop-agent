@@ -1,0 +1,28 @@
+{
+  "status": "verified",
+  "reason": "NEWER_OFFICIAL_CANCELLATION_OR_POSTPONEMENT",
+  "projection": {
+    "schemaVersion": "1.0",
+    "projectionId": "projection_ticket_status",
+    "producer": "information-acquisition-agent",
+    "runId": "run_fixture",
+    "createdAt": "2026-08-06T12:00:00Z",
+    "subject": {
+      "subjectType": "concert",
+      "subjectId": "concert_42",
+      "label": "Seoul show"
+    },
+    "predicate": "ticketStatus",
+    "value": "cancelled",
+    "verificationStatus": "verified",
+    "evidence": [
+      {
+        "sourceId": "official_promoter",
+        "sourceUri": "https://example.com/official/cancellation",
+        "title": "Cancellation notice",
+        "observedAt": "2026-08-06T11:00:00Z",
+        "claim": "The concert is cancelled"
+      }
+    ]
+  }
+}
