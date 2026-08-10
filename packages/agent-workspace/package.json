@@ -1,0 +1,12 @@
+{
+  "name": "@kpop-workspace/agent-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kpop-workspace/domain-contracts": "workspace:*"
+  }
+}
