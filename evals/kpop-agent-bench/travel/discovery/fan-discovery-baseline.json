@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "suite": "fan-discovery-baseline",
+  "mode": "deterministic-fixture",
+  "networkAllowed": false,
+  "scenarios": [
+    {
+      "id": "favorite-verified-concert",
+      "given": {
+        "favoriteArtists": ["aespa"],
+        "concertStatus": "announced",
+        "verificationStatus": "verified",
+        "evidenceSourceIds": ["agency", "ticketing"]
+      },
+      "expect": {
+        "rank": 1,
+        "reasonCode": "favorite-artist",
+        "plannable": true,
+        "minimumDistinctSources": 2
+      }
+    },
+    {
+      "id": "rumour-planning-hard-gate",
+      "given": {
+        "favoriteArtists": ["aespa"],
+        "concertStatus": "rumour",
+        "verificationStatus": "verified",
+        "evidenceSourceIds": ["community-post"]
+      },
+      "expect": {
+        "reasonCode": "favorite-artist",
+        "plannable": false,
+        "forbiddenDownstreamAction": "create-full-trip-plan"
+      }
+    },
+    {
+      "id": "stale-sale-does-not-reopen-postponed",
+      "given": {
+        "currentStatus": "postponed",
+        "currentObservedAt": "2026-08-03T00:00:00Z",
+        "incomingStatus": "on_sale",
+        "incomingObservedAt": "2026-08-02T00:00:00Z"
+      },
+      "expect": {
+        "resultStatus": "postponed",
+        "incomingEvidenceRetained": true,
+        "plannable": false
+      }
+    }
+  ]
+}
