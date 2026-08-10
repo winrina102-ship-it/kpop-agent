@@ -19,7 +19,7 @@ criteria, and deferred production decisions.
 
 ## TDD evidence
 
-### Red
+### Initial Red (not accepted as TDD evidence)
 
 Command:
 
@@ -27,7 +27,8 @@ Command:
 pnpm --filter @kpop-workspace/information-acquisition test
 ```
 
-Observed failure before any `src` implementation existed:
+The first implementation commit recorded this failure before any `src`
+implementation existed:
 
 ```text
 FAIL test/information-acquisition.test.ts
@@ -35,21 +36,51 @@ Error: Cannot find module '../src/index.js'
 Test Files 1 failed (1)
 ```
 
-This was the expected failure: the acceptance tests and frozen fixtures were
-discoverable, but the Information Acquisition capability had not been
-implemented.
+This proves only missing scaffolding. It does **not** meet the repository's TDD
+gate because no business assertion executed. It is retained here for an honest
+audit trail and is not claimed as valid Red evidence.
+
+### Remediation Red (business assertion)
+
+After the initial commit, an Application test was added without changing
+production code. It runs a successful repository write followed by a failing
+repository write through the same event fake and asserts that exactly one
+`FactObserved` success event exists.
+
+Command:
+
+```text
+pnpm --filter @kpop-workspace/information-acquisition test
+```
+
+Observed failure:
+
+```text
+FAIL record observation > publishes FactObserved only after repository success
+AssertionError: expected [] to deeply equal [ { schemaVersion: '1.0', ... } ]
+Test Files 1 failed (1)
+Tests 1 failed | 9 passed (10)
+```
+
+The module loaded and the previous nine tests passed. The failure was the
+specific missing business behavior: a successful new observation published no
+`FactObserved` event. The test simultaneously protects the rejection path by
+requiring repository failure not to increase the event count.
 
 ### Green
 
-The same package test passed all nine tests after the smallest domain,
-application, and fake-port implementation. The repository-wide test run passed
-39 tests across three test files.
+The same package command passed all ten tests after adding the minimal
+`FactEventSink` Port and publishing only after `saveIdempotently` reports a new
+record. An idempotent retry and a rejected repository write publish no event.
+The repository-wide test run passed 40 tests across three test files.
 
 ## Delivered behavior
 
 - Missing/invalid source and missing/non-UTC observation time fail closed.
 - Semantic retries are idempotent; unique evidence is appended and repeated
   evidence is not duplicated.
+- A new observation publishes one deterministic `FactObserved` after repository
+  success; repository failure and idempotent retry publish none.
 - Changed payload under an existing idempotency key fails with
   `IDEMPOTENCY_PAYLOAD_CONFLICT` without mutating the canonical record.
 - Predicate TTL and current time are injected; expired and future observations
@@ -91,4 +122,7 @@ data is synthetic.
 - Production TTL values require product and operations approval.
 - Persistent repository concurrency, indexing, audit retention, and migration
   behavior require an adapter-specific requirement.
+- A persistent adapter must use a transactional outbox (or equivalent atomic
+  mechanism) to close the save-success/event-publish-failure gap; this fake-only
+  baseline intentionally does not claim that infrastructure guarantee.
 - Human review and disputed-fact UX are not part of this baseline.

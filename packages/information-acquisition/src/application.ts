@@ -3,6 +3,11 @@ import {
   type FactObservationInput,
   type FactSubjectInput,
 } from "./domain.js";
+import {
+  createFactObserved,
+  discardFactEvents,
+  type FactEventSink,
+} from "./events.js";
 import type { Clock, TtlPolicy } from "./freshness.js";
 import type {
   ObservationRepository,
@@ -19,10 +24,19 @@ import {
 } from "@kpop-workspace/domain-contracts";
 
 export class RecordObservation {
-  constructor(private readonly repository: ObservationRepository) {}
+  constructor(
+    private readonly repository: ObservationRepository,
+    private readonly eventSink: FactEventSink = discardFactEvents,
+  ) {}
 
-  execute(input: FactObservationInput): Promise<SaveObservationResult> {
-    return this.repository.saveIdempotently(createFactObservation(input));
+  async execute(input: FactObservationInput): Promise<SaveObservationResult> {
+    const result = await this.repository.saveIdempotently(
+      createFactObservation(input),
+    );
+    if (result.created) {
+      await this.eventSink.publish(createFactObserved(result.observation));
+    }
+    return result;
   }
 }
 

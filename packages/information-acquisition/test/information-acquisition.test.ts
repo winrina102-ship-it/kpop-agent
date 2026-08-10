@@ -134,6 +134,55 @@ describe("record observation", () => {
       useCase.execute({ ...baseObservation(), value: "Jamsil Arena" }),
     ).rejects.toThrowError(/IDEMPOTENCY_PAYLOAD_CONFLICT/);
   });
+
+  it("publishes FactObserved only after repository success", async () => {
+    const published: unknown[] = [];
+    const eventSink = {
+      publish: (event: unknown) => {
+        published.push(event);
+        return Promise.resolve();
+      },
+    };
+    const successful = new RecordObservation(
+      new InMemoryObservationRepository(),
+      eventSink,
+    );
+    await successful.execute(baseObservation());
+    await successful.execute(baseObservation());
+
+    const repositoryFailure = new Error("repository unavailable");
+    const failing = new RecordObservation(
+      {
+        saveIdempotently: () => Promise.reject(repositoryFailure),
+        listByFact: () => Promise.resolve([]),
+      },
+      eventSink,
+    );
+    await expect(
+      failing.execute({
+        ...baseObservation(),
+        observationId: "observation_failed",
+        idempotencyKey: "concert_42:venue:failed",
+      }),
+    ).rejects.toBe(repositoryFailure);
+
+    expect(published).toEqual([
+      {
+        schemaVersion: "1.0",
+        eventId: "fact-observed:observation_1",
+        eventName: "FactObserved",
+        occurredAt: "2026-08-06T10:00:00Z",
+        observationId: "observation_1",
+        idempotencyKey: "concert_42:venue:official",
+        subject: {
+          subjectType: "concert",
+          subjectId: "concert_42",
+          label: "Seoul show",
+        },
+        predicate: "venue",
+      },
+    ]);
+  });
 });
 
 describe("deterministic fact verification", () => {

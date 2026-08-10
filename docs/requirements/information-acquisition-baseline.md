@@ -20,6 +20,8 @@ projection together with an explainable decision reason.
 - Validate sources and UTC observation times.
 - Record observations idempotently while retaining append-only evidence history.
 - Detect reuse of an idempotency key with a different semantic payload.
+- Publish a deterministic `FactObserved` event only after a new observation is
+  stored successfully.
 - Calculate freshness with an injected clock and predicate-specific TTL policy.
 - Reconcile rumor, official cancellation/postponement, and same-tier conflicts.
 - Produce `VerifiedFactProjectionV1` from `@kpop-workspace/domain-contracts`.
@@ -37,7 +39,8 @@ projection together with an explainable decision reason.
 An observation contains a caller-assigned observation ID and idempotency key, a
 typed fact subject, predicate, JSON value, normalized source, UTC `observedAt`,
 and evidence. Recording returns the canonical observation and whether it was
-new. Verification returns a decision with status, reason code, participating
+new; a newly stored observation also produces one internal `FactObserved`
+event. Verification returns a decision with status, reason code, participating
 evidence, freshness records, and a stable shared-contract projection.
 
 ## Business rules and edge cases
@@ -47,6 +50,8 @@ evidence, freshness records, and a stable shared-contract projection.
   `secondary`, and `rumor`.
 - Reusing an idempotency key with the same semantic observation is idempotent.
   New evidence is appended once; existing evidence is never overwritten.
+- `FactObserved` is published once after a successful new repository write.
+  Repository failure and idempotent retry publish no success event.
 - Reusing an idempotency key with a different subject, predicate, value, source,
   or observation time fails with `IDEMPOTENCY_PAYLOAD_CONFLICT`.
 - Freshness uses `now - observedAt <= TTL`. Future observations are invalid.
@@ -68,17 +73,19 @@ baseline has no user memory, personal data, database, or retention side effect.
 
 ## Permissions and side effects
 
-The use cases are local and deterministic. They perform no network access and
-no external write, so user confirmation and external idempotency are not
-applicable. The observation idempotency key protects the local application
-boundary.
+The use cases are local and deterministic. The event sink is an injected
+application Port backed only by a test fake in this baseline. There is no
+network access or external write, so user confirmation and external idempotency
+are not applicable. The observation idempotency key protects the local
+application boundary.
 
 ## Failure and recovery behavior
 
 Invalid observations fail before repository mutation with a categorized domain
 error. An idempotency collision preserves the original observation and evidence
-history. Verification returns an explicit unverified/disputed decision instead
-of fabricating certainty.
+history. A repository failure is propagated and cannot publish a `FactObserved`
+success event. Verification returns an explicit unverified/disputed decision
+instead of fabricating certainty.
 
 ## Performance and cost budget
 
@@ -98,12 +105,15 @@ high-volume limits are deferred to an adapter requirement.
    participating evidence and a reason code.
 7. Verification emits a valid `VerifiedFactProjectionV1` matching a frozen
    fixture.
+8. A successful new repository write publishes one `FactObserved`; repository
+   failure and idempotent retry publish none.
 
 ## Test/Eval plan
 
 - Domain unit tests cover validation, freshness, and deterministic resolution.
 - Application tests use an in-memory observation repository and fixed clock for
-  idempotent recording and projection creation.
+  idempotent recording, repository-failure event ordering, and projection
+  creation.
 - A frozen official-cancellation fixture proves status, evidence, reason, and
   shared projection shape without network access.
 - Run package tests and coverage, TypeScript, repository lint/format and boundary
@@ -114,6 +124,10 @@ high-volume limits are deferred to an adapter requirement.
 The user approved the recommended Wave 1 defaults: UTC timestamps, schema v1,
 deterministic rules, fakes/fixtures only, no real provider, payment, booking,
 message, or browser side effect.
+
+The implementation-plan baseline already declares `FactObserved` as a domain
+event. The follow-up clarification requires an Application test proving that a
+Repository failure cannot emit that success event.
 
 ## Explicit assumptions
 
