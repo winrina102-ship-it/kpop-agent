@@ -1,0 +1,74 @@
+:root {
+  color: #21182b;
+  background: #faf7fc;
+  font-family: system-ui, sans-serif;
+}
+
+.workspace-shell {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 56rem);
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border: 1px solid #d9cfe2;
+  border-radius: 1rem;
+  background: white;
+}
+
+[role="tablist"],
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+[role="tab"][aria-selected="true"] {
+  background: #563076;
+  color: white;
+}
+button,
+textarea {
+  font: inherit;
+}
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+}
+textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 7rem;
+  margin-top: 0.4rem;
+}
+.session-id {
+  color: #665b6e;
+}
+.dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  width: min(30rem, calc(100% - 3rem));
+  transform: translate(-50%, -50%);
+  padding: 1.5rem;
+  border: 2px solid #563076;
+  border-radius: 0.75rem;
+  background: white;
+  box-shadow: 0 1rem 3rem #21182b55;
+}
+
+@media (max-width: 36rem) {
+  .workspace-shell {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .actions button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
