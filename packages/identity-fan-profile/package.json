@@ -1,0 +1,20 @@
+{
+  "name": "@kpop-workspace/identity-fan-profile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kpop-workspace/domain-contracts": "workspace:*"
+  },
+  "scripts": {
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "check:format": "prettier --check 'src/**/*.ts' 'test/**/*.ts' 'scripts/**/*.mjs' package.json tsconfig.json vitest.config.ts",
+    "check:lint": "eslint src test scripts vitest.config.ts",
+    "check:types": "tsc -b ../domain-contracts --pretty false && tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "test:coverage": "vitest run --coverage --config vitest.config.ts"
+  }
+}
