@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "scenario": "verified-concert-trip-planning-baseline",
+  "assertions": [
+    "rumours and unverified concerts do not produce a full plan",
+    "candidate shortages are explicit partial results",
+    "budget and ordering calculations are deterministic",
+    "cancelled or postponed concerts invalidate prior options",
+    "results contain information links and no booking or payment action"
+  ],
+  "fixturePolicy": "synthetic-fakes-only"
+}
