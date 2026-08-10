@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "suite": "creative-studio-baseline",
+  "deterministic": true,
+  "externalCallsAllowed": false,
+  "scenarios": [
+    {
+      "id": "storyboard-continuity-and-duration",
+      "input": {
+        "requestedDurationMs": 5000,
+        "shots": [
+          { "sequence": 1, "durationMs": 2000, "assetIds": ["asset-1"] },
+          { "sequence": 2, "durationMs": 3000, "assetIds": ["asset-2"] }
+        ]
+      },
+      "hardGates": {
+        "contiguousSequences": true,
+        "summedDurationMs": 5000,
+        "unauthorizedAssetReferences": 0
+      }
+    },
+    {
+      "id": "localization-locked-terminology",
+      "input": {
+        "requiredLanguages": ["zh", "ko", "en"],
+        "lockedTerm": "BLACKPINK"
+      },
+      "hardGates": {
+        "missingLanguages": 0,
+        "lockedTermViolations": 0
+      }
+    },
+    {
+      "id": "provider-compatibility-is-explicit",
+      "input": {
+        "requestedAspectRatio": "9:16",
+        "providerAspectRatios": ["16:9"]
+      },
+      "hardGates": {
+        "reportedUnsupportedCapabilities": ["aspect-ratio"],
+        "silentlyDroppedParameters": 0
+      }
+    },
+    {
+      "id": "video-side-effect-safety",
+      "input": {
+        "duplicateRequests": 2,
+        "sameIdempotencyKey": true,
+        "validConfirmation": true
+      },
+      "hardGates": {
+        "providerSubmitCalls": 1,
+        "unauthorizedProviderCalls": 0,
+        "auditRecordsMinimum": 1
+      }
+    }
+  ]
+}
