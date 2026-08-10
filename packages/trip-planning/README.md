@@ -5,8 +5,10 @@ projections. The package compares read-only stay, transit, and food candidates;
 calculates integer-minor-unit budgets through injected FX and rounding Ports;
 and explains partial or invalidated guides.
 
-It consumes Fan Discovery only through the package's public projection type and
-contains no booking, payment, persistence, or supplier SDK.
+It accepts a Trip-owned anti-corruption projection. A future application adapter
+maps upstream discovery results into that DTO, so this bounded context has no
+compile-time or manifest dependency on Fan Discovery. It contains no booking,
+payment, persistence, or supplier SDK.
 
 ## Checks
 

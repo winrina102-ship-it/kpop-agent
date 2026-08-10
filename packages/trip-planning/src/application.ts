@@ -1,5 +1,3 @@
-import type { DiscoveryResult } from "@kpop-workspace/fan-discovery";
-
 import {
   assertCandidate,
   assertIanaTimeZone,
@@ -8,6 +6,7 @@ import {
   isConcertPlanningEligible,
   TripPlanningInputError,
   type ComparedTripOption,
+  type ConcertPlanningProjection,
   type Money,
   type OptionCategory,
   type TripOptionCandidate,
@@ -31,7 +30,7 @@ export interface RoundingPort {
 }
 
 export interface OptionSearchQuery {
-  readonly concert: DiscoveryResult;
+  readonly concert: ConcertPlanningProjection;
   readonly origin: string;
   readonly requestedAt: string;
 }
@@ -49,7 +48,7 @@ export interface TripPlanningPorts {
 }
 
 export interface GenerateTripPlanCommand {
-  readonly concert: DiscoveryResult;
+  readonly concert: ConcertPlanningProjection;
   readonly origin: string;
   readonly budget: Money;
   readonly requestedAt: string;
@@ -101,7 +100,7 @@ export class TripPlanningService {
 
   async refresh(
     previous: TripPlan,
-    concert: DiscoveryResult,
+    concert: ConcertPlanningProjection,
     requestedAt: string,
   ): Promise<RefreshedTripGuide> {
     assertUtcTimestamp(requestedAt, "requestedAt");

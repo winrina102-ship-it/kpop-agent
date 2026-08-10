@@ -1,9 +1,9 @@
-import type { DiscoveryResult } from "@kpop-workspace/fan-discovery";
 import {
   FixedFxRateFake,
   FixedOptionSearchFake,
   HalfUpRoundingFake,
   TripPlanningService,
+  type ConcertPlanningProjection,
   type Money,
   type OptionCategory,
   type TripOptionCandidate,
@@ -12,11 +12,9 @@ import {
 export const now = "2026-08-10T00:00:00Z";
 
 export const concert = (
-  overrides: Partial<DiscoveryResult> = {},
-): DiscoveryResult => ({
+  overrides: Partial<ConcertPlanningProjection> = {},
+): ConcertPlanningProjection => ({
   concertId: "concert-1",
-  performerId: "performer-1",
-  performerName: "Example Group",
   venue: "Tokyo Dome",
   city: "Tokyo",
   startsAt: "2026-09-12T09:00:00Z",
@@ -24,9 +22,6 @@ export const concert = (
   status: "on_sale",
   verificationStatus: "verified",
   plannable: true,
-  observedAt: "2026-08-09T00:00:00Z",
-  evidence: [],
-  reasons: [],
   ...overrides,
 });
 

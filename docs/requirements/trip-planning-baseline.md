@@ -13,8 +13,9 @@ paying, or writing to any external service.
 
 ## Inputs and boundaries
 
-- Concert input is the public `DiscoveryResult` projection exported from the
-  Fan Discovery package. Trip Planning does not import a Fan Discovery aggregate
+- Concert input is a minimal Trip-owned `ConcertPlanningProjection` ACL DTO. A
+  future application adapter maps Fan Discovery's public projection into this
+  DTO; Trip Planning does not depend on the Fan package, import its aggregate,
   or access its repository.
 - A concert must have `verificationStatus: verified`, `plannable: true`, and a
   lifecycle state that Fan Discovery considers plannable.

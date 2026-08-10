@@ -1,5 +1,28 @@
 import { currencyCodeSchema } from "@kpop-workspace/domain-contracts";
-import type { DiscoveryResult } from "@kpop-workspace/fan-discovery";
+
+export type ConcertPlanningStatus =
+  | "rumour"
+  | "announced"
+  | "presale"
+  | "on_sale"
+  | "sold_out"
+  | "postponed"
+  | "cancelled";
+
+export type ConcertPlanningVerificationStatus =
+  "unverified" | "partially-verified" | "verified" | "disputed";
+
+/** Trip-owned ACL DTO, mapped from upstream projections by an application adapter. */
+export interface ConcertPlanningProjection {
+  readonly concertId: string;
+  readonly venue: string;
+  readonly city: string;
+  readonly startsAt: string;
+  readonly timeZone: string;
+  readonly status: ConcertPlanningStatus;
+  readonly verificationStatus: ConcertPlanningVerificationStatus;
+  readonly plannable: boolean;
+}
 
 export type OptionCategory = "stay" | "transit" | "food";
 
@@ -64,7 +87,7 @@ export type TripPlanEvent =
 export interface TripPlan {
   readonly id: string;
   readonly revision: number;
-  readonly concert: DiscoveryResult;
+  readonly concert: ConcertPlanningProjection;
   readonly origin: string;
   readonly generatedAt: string;
   readonly currency: string;
@@ -83,14 +106,16 @@ export class TripPlanningInputError extends Error {
   override readonly name = "TripPlanningInputError";
 }
 
-const planningStatuses = new Set<DiscoveryResult["status"]>([
+const planningStatuses = new Set<ConcertPlanningStatus>([
   "announced",
   "presale",
   "on_sale",
   "sold_out",
 ]);
 
-export const isConcertPlanningEligible = (concert: DiscoveryResult): boolean =>
+export const isConcertPlanningEligible = (
+  concert: ConcertPlanningProjection,
+): boolean =>
   concert.verificationStatus === "verified" &&
   concert.plannable &&
   planningStatuses.has(concert.status);
