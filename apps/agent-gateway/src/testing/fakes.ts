@@ -6,6 +6,7 @@ import type {
   TimeoutPort,
   WorkspaceAccessPort,
 } from "../ports.js";
+import { HostTimeoutError } from "../errors.js";
 
 export class FakeAgentHost implements AgentHostPort {
   readonly starts: AgentHostStartCommand[] = [];
@@ -53,13 +54,6 @@ export class ImmediateTimeout implements TimeoutPort {
 
 export class RejectingTimeout implements TimeoutPort {
   async within<T>(): Promise<T> {
-    throw new TimeoutError();
-  }
-}
-
-export class TimeoutError extends Error {
-  constructor() {
-    super("operation timed out");
-    this.name = "TimeoutError";
+    throw new HostTimeoutError();
   }
 }

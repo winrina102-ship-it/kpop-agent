@@ -16,6 +16,9 @@
   and ordered SSE cursor recovery.
 - Added deterministic fakes. No database, network, real Agent, or external side
   effect is used.
+- Added an enforced dependency-direction rule: production modules cannot import
+  the testing Fake layer. The stable host-timeout signal is owned by the
+  production error boundary and consumed by timeout adapters.
 
 ## TDD evidence
 
@@ -33,11 +36,16 @@ contract: `UNKNOWN_AGENT` returned message `Agent unavailable` and
 `Unknown agent type` and `retryable: false`. The subsequent implementation made
 that assertion pass before the remaining scenarios were expanded.
 
+The follow-up architecture Red loaded all modules and reported exactly
+`gateway.ts` because production imported `src/testing/fakes`. Moving the stable
+timeout signal to `src/errors.ts` made the dependency-direction test Green.
+
 ## Verification
 
 | Check                        | Result                                                           |
 | ---------------------------- | ---------------------------------------------------------------- |
-| Gateway + consumer tests     | 22/22 passed                                                     |
+| Gateway + consumer tests     | 23/23 passed                                                     |
+| Full workspace regression    | 53/53 passed                                                     |
 | Agent Gateway coverage       | 98.66% statements, 91.66% branches, 100% functions, 98.66% lines |
 | Gateway Contracts coverage   | 100% statements, branches, functions, and lines                  |
 | Agent Gateway TypeScript     | Passed                                                           |

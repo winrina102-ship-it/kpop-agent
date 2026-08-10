@@ -15,7 +15,7 @@ import type {
   TimeoutPort,
   WorkspaceAccessPort,
 } from "./ports.js";
-import { TimeoutError } from "./testing/fakes.js";
+import { HostTimeoutError } from "./errors.js";
 
 const publicErrors: Record<
   GatewayErrorCode,
@@ -254,7 +254,7 @@ export class GatewayService {
       };
     } catch (error) {
       if (error instanceof GatewayFault) throw error;
-      if (error instanceof TimeoutError) {
+      if (error instanceof HostTimeoutError) {
         throw new GatewayFault("HOST_TIMEOUT", command.traceId);
       }
       throw new GatewayFault("HOST_UNAVAILABLE", command.traceId);
