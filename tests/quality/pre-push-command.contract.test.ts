@@ -52,4 +52,18 @@ describe("pre-push command contract", () => {
 
     expect(workflow).toContain("pnpm quality:pre-push");
   });
+
+  it("uses Node 24 for the workflow and every JavaScript action runtime", async () => {
+    const workflow = await readFile(
+      path.join(repositoryRoot, ".github/workflows/quality.yml"),
+      "utf8",
+    );
+
+    expect(workflow).toContain("actions/checkout@v7");
+    expect(workflow).toContain("pnpm/action-setup@v6");
+    expect(workflow).toContain("actions/setup-node@v7");
+    expect(workflow).toContain("node-version: 24");
+    expect(workflow).toContain("actions/upload-artifact@v7");
+    expect(workflow).not.toMatch(/@v4\b|node-version:\s*22\b/);
+  });
 });
