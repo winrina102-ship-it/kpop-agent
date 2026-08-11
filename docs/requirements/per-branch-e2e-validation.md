@@ -1,6 +1,6 @@
 # Requirement: 原始分支逐项端到端验证矩阵
 
-> 状态：Implemented；本地门禁已验证，等待 GitHub CI 验证
+> 状态：Verified
 
 ## Goal
 
@@ -59,3 +59,4 @@
 - Red：矩阵命令契约因 runner 不存在而失败；失败续跑契约因只执行 11 项、未保留 2 个既有集成套件而失败。
 - Green：`pnpm test:e2e` 通过，报告为 11/11 个分支、2/2 个既有集成套件通过。
 - Gate：`pnpm quality:pre-push` 严格按 MDD → E2E 顺序执行并通过。
+- CI：push run `31464459314` 与 PR run `31464510460` 均通过；PR run 的 `quality-reports` artifact `9091017194` 已核验为 11/11 + 2/2 全部通过。
