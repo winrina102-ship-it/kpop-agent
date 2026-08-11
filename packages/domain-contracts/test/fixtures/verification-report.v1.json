@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "id": "32e71e9a-e743-43e6-9159-a2623c2a69c3",
+  "artifactType": "verification-report",
+  "producer": "information-acquisition-agent",
+  "runId": "66520a22-31da-40b5-99e0-b81494fc91b6",
+  "createdAt": "2026-08-06T10:19:00Z",
+  "language": "en",
+  "evidence": [
+    {
+      "sourceId": "093aa42b-f5e5-4168-a33c-dae627c9bff6",
+      "sourceUri": "https://example.com/official",
+      "title": "Official source",
+      "observedAt": "2026-08-06T10:04:00Z",
+      "claim": "Verified date"
+    }
+  ],
+  "payload": {
+    "subject": "Concert date",
+    "status": "verified",
+    "findings": [
+      {
+        "claim": "The concert starts on 10 October",
+        "result": "supported",
+        "evidenceSourceIds": ["093aa42b-f5e5-4168-a33c-dae627c9bff6"]
+      }
+    ]
+  }
+}

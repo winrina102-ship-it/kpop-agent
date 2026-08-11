@@ -1,0 +1,17 @@
+{
+  "name": "@kpop-workspace/creative-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check:types": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@kpop-workspace/domain-contracts": "workspace:*"
+  }
+}

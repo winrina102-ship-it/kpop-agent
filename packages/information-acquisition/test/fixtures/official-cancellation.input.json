@@ -1,0 +1,55 @@
+{
+  "now": "2026-08-06T12:00:00Z",
+  "observations": [
+    {
+      "observationId": "observation_sale",
+      "idempotencyKey": "concert_42:ticketStatus:sale",
+      "subject": {
+        "subjectType": "concert",
+        "subjectId": "concert_42",
+        "label": "Seoul show"
+      },
+      "predicate": "ticketStatus",
+      "value": "on_sale",
+      "source": {
+        "sourceId": "ticket_vendor",
+        "sourceUri": "https://example.com/tickets",
+        "title": "Ticket vendor",
+        "tier": "primary"
+      },
+      "observedAt": "2026-08-06T08:00:00Z",
+      "evidence": {
+        "sourceId": "ticket_vendor",
+        "sourceUri": "https://example.com/tickets",
+        "title": "Ticket vendor listing",
+        "observedAt": "2026-08-06T08:00:00Z",
+        "claim": "Tickets are on sale"
+      }
+    },
+    {
+      "observationId": "observation_cancelled",
+      "idempotencyKey": "concert_42:ticketStatus:cancelled",
+      "subject": {
+        "subjectType": "concert",
+        "subjectId": "concert_42",
+        "label": "Seoul show"
+      },
+      "predicate": "ticketStatus",
+      "value": "cancelled",
+      "source": {
+        "sourceId": "official_promoter",
+        "sourceUri": "https://example.com/official/cancellation",
+        "title": "Official promoter",
+        "tier": "official"
+      },
+      "observedAt": "2026-08-06T11:00:00Z",
+      "evidence": {
+        "sourceId": "official_promoter",
+        "sourceUri": "https://example.com/official/cancellation",
+        "title": "Cancellation notice",
+        "observedAt": "2026-08-06T11:00:00Z",
+        "claim": "The concert is cancelled"
+      }
+    }
+  ]
+}

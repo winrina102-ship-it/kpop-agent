@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "id": "b4f07c76-0684-41a5-bcaa-9a483a1ff7e8",
+  "artifactType": "trip-guide",
+  "producer": "travel-agent",
+  "runId": "66520a22-31da-40b5-99e0-b81494fc91b6",
+  "createdAt": "2026-08-06T10:16:00Z",
+  "language": "zh-CN",
+  "evidence": [
+    {
+      "sourceId": "6b49f030-75e3-4a84-95bb-91a9bb91eaaf",
+      "sourceUri": "https://example.com/travel",
+      "title": "Travel source",
+      "observedAt": "2026-08-06T10:01:00Z",
+      "claim": "Local transport options"
+    }
+  ],
+  "payload": {
+    "origin": "Shanghai",
+    "destination": "Seoul",
+    "startsOn": "2026-10-09",
+    "endsOn": "2026-10-11",
+    "timezone": "Asia/Seoul",
+    "budget": { "currency": "CNY", "minorAmount": 500000 },
+    "summary": "Concert weekend guide"
+  }
+}

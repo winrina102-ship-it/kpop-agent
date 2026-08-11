@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "id": "67f65205-afd3-4fd7-94cf-466803b2494a",
+  "artifactType": "storyboard",
+  "producer": "creative-agent",
+  "runId": "66520a22-31da-40b5-99e0-b81494fc91b6",
+  "createdAt": "2026-08-06T10:17:00Z",
+  "language": "ko-KR",
+  "evidence": [
+    {
+      "sourceId": "1c392946-a528-491b-b5a9-47d91a91cf97",
+      "sourceUri": "https://example.com/brief",
+      "title": "Approved creative brief",
+      "observedAt": "2026-08-06T10:02:00Z",
+      "claim": "Requested theme"
+    }
+  ],
+  "payload": {
+    "title": "Concert Weekend",
+    "scenes": [
+      {
+        "sequence": 1,
+        "durationMs": 4000,
+        "visual": "City lights",
+        "narration": "Tonight in Seoul"
+      }
+    ]
+  }
+}

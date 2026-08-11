@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "id": "a197c4ed-9fac-4122-a401-bbed09325127",
+  "artifactType": "prompt-pack",
+  "producer": "creative-agent",
+  "runId": "66520a22-31da-40b5-99e0-b81494fc91b6",
+  "createdAt": "2026-08-06T10:18:00Z",
+  "language": "en",
+  "evidence": [
+    {
+      "sourceId": "77365de8-cc53-4e25-b269-733bda9fb0bc",
+      "sourceUri": "https://example.com/storyboard",
+      "title": "Approved storyboard",
+      "observedAt": "2026-08-06T10:03:00Z",
+      "claim": "Scene composition"
+    }
+  ],
+  "payload": {
+    "prompts": [
+      {
+        "name": "opening",
+        "text": "Cinematic Seoul skyline",
+        "negativePrompt": "logos, text"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "kpop-workspace",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "check:boundaries": "node scripts/quality/check-boundaries.mjs",
+    "check:format": "prettier --check .",
+    "check:lint": "eslint .",
+    "check:types": "node scripts/quality/run-types.mjs",
+    "eval:smoke": "node scripts/quality/run-vitest-projects.mjs eval",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "mdd:check": "node scripts/quality/mdd-check.mjs",
+    "quality:pre-push": "node scripts/quality/pre-push.mjs",
+    "test": "pnpm test:unit",
+    "test:contract": "node scripts/quality/run-vitest-projects.mjs contract",
+    "test:coverage": "node scripts/quality/run-vitest-projects.mjs coverage",
+    "test:e2e": "vitest run --config tests/e2e/vitest.config.ts",
+    "test:integration": "node scripts/quality/run-vitest-projects.mjs integration",
+    "test:unit": "node scripts/quality/run-vitest-projects.mjs unit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "@types/node": "^22.17.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.32.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.39.0",
+    "vitest": "^3.2.4"
+  }
+}

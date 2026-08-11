@@ -1,0 +1,9 @@
+{
+  "name": "@kpop-workspace/telegram-connector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@kpop-workspace/gateway-contracts": "workspace:*"
+  }
+}

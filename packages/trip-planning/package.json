@@ -1,0 +1,23 @@
+{
+  "name": "@kpop-workspace/trip-planning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check:boundaries": "vitest run test/architecture.test.ts",
+    "check:types": "tsc -p tsconfig.json --noEmit --composite false",
+    "eval:smoke": "vitest run test/scenario-eval.test.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@kpop-workspace/domain-contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
