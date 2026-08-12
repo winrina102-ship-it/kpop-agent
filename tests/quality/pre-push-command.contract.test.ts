@@ -44,12 +44,29 @@ describe("pre-push command contract", () => {
     ).resolves.toBeUndefined();
   });
 
-  it("runs the same pre-push pipeline in CI", async () => {
+  it("runs the pre-push pipeline for pull requests", async () => {
     const workflow = await readFile(
       path.join(repositoryRoot, ".github/workflows/quality.yml"),
       "utf8",
     );
 
+    expect(workflow).toContain("pull_request:");
+    expect(workflow).toMatch(/jobs:\s+mdd-and-e2e:/);
+    expect(workflow).toContain("github.event_name == 'pull_request'");
     expect(workflow).toContain("pnpm quality:pre-push");
+  });
+
+  it("runs all integration and E2E tests after changes reach main", async () => {
+    const workflow = await readFile(
+      path.join(repositoryRoot, ".github/workflows/quality.yml"),
+      "utf8",
+    );
+
+    expect(workflow).toMatch(/push:\s+branches:\s+- main/);
+    expect(workflow).toContain(
+      "github.event_name == 'push' && github.ref == 'refs/heads/main'",
+    );
+    expect(workflow).toContain("pnpm test:integration");
+    expect(workflow).toContain("pnpm test:e2e");
   });
 });
