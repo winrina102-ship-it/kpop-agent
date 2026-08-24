@@ -16,11 +16,37 @@ describe("pre-push command contract", () => {
       "node scripts/quality/mdd-check.mjs",
     );
     expect(manifest.scripts?.["test:e2e"]).toBe(
-      "vitest run --config tests/e2e/vitest.config.ts",
+      "node scripts/quality/run-e2e-branches.mjs",
     );
     expect(manifest.scripts?.["quality:pre-push"]).toBe(
       "node scripts/quality/pre-push.mjs",
     );
+  });
+
+  it("publishes an independently reported E2E entry for every original branch", async () => {
+    const runner = await readFile(
+      path.join(repositoryRoot, "scripts/quality/run-e2e-branches.mjs"),
+      "utf8",
+    );
+    const branches = [
+      "codex/contracts-domain-baseline",
+      "codex/identity-fan-profile-domain",
+      "codex/information-acquisition-domain",
+      "codex/agent-workspace-domain",
+      "codex/fan-discovery-domain",
+      "codex/creative-studio-domain",
+      "codex/agent-gateway-baseline",
+      "codex/trip-planning-domain",
+      "codex/web-workspace-shell",
+      "codex/telegram-connector",
+      "codex/browser-connector",
+    ];
+
+    for (const branch of branches) expect(runner).toContain(branch);
+    expect(runner).toContain("tests/e2e/travel-creative.e2e.test.ts");
+    expect(runner).toContain("tests/e2e/web-gateway.e2e.test.tsx");
+    expect(runner).toContain("e2e-branches.json");
+    expect(runner).toContain("continueAfterFailure");
   });
 
   it("provides executable versioned quality entrypoints", async () => {

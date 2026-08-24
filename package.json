@@ -14,7 +14,7 @@
     "test": "pnpm test:unit",
     "test:contract": "node scripts/quality/run-vitest-projects.mjs contract",
     "test:coverage": "node scripts/quality/run-vitest-projects.mjs coverage",
-    "test:e2e": "vitest run --config tests/e2e/vitest.config.ts",
+    "test:e2e": "node scripts/quality/run-e2e-branches.mjs",
     "test:integration": "node scripts/quality/run-vitest-projects.mjs integration",
     "test:unit": "node scripts/quality/run-vitest-projects.mjs unit"
   },
